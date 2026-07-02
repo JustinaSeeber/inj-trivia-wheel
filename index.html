@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injective Trivia Wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- ABC Marist / ABC Whyte are licensed Injective brand fonts — see style.css
+     @font-face rules and drop your licensed .woff2 files into /fonts.
+     These web fonts are loaded as graceful fallbacks until then. -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline-overlay"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/injective-logo.png" alt="Injective" class="brand-logo">
+    <span class="brand-wordmark">TRIVIA <span class="accent">WHEEL</span></span>
+  </div>
+
+  <div class="turn-indicator" id="turnIndicator">
+    <div class="turn-label">ON THE CLOCK</div>
+    <div class="turn-teams" id="turnTeams"><!-- team pills injected --></div>
+  </div>
+
+  <div class="turn-controls">
+    <button class="btn btn-ghost" id="rulesBtn">❓ How to Play</button>
+    <button class="btn btn-pass" id="passBtn">PASS →</button>
+    <button class="btn btn-return" id="returnBtn">↩ RETURN</button>
+  </div>
+</header>
+
+<main class="stage" id="stage"><!-- team panels injected by JS --></main>
+
+<aside class="scoreboard" id="scoreboard">
+  <div class="scoreboard-title">Scoreboard</div>
+  <div class="scoreboard-body" id="scoreboardBody"><!-- injected --></div>
+</aside>
+
+<footer class="admin-bar">
+  <div class="admin-group">
+    <span class="admin-label">Admin</span>
+    <button class="admin-btn" id="hostModeBtn">Host Mode: OFF</button>
+    <button class="admin-btn" id="resetAllBtn">Reset All Teams</button>
+  </div>
+  <div class="admin-group admin-group-right">
+    <label class="admin-label" for="timerInput">Main timer (sec)</label>
+    <input type="number" id="timerInput" class="admin-input" min="10" max="600" step="5" value="90">
+    <button class="admin-btn" id="applyTimerBtn">Apply</button>
+    <label class="admin-label" for="turnLimitInput">Turn limit (sec)</label>
+    <input type="number" id="turnLimitInput" class="admin-input" min="5" max="300" step="5" value="30">
+    <button class="admin-btn" id="applyTurnLimitBtn">Apply</button>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="confirmBackdrop">
+  <div class="modal">
+    <p id="confirmText">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rulesBackdrop">
+  <div class="modal modal-wide">
+    <h3 class="rules-title">How to Play</h3>
+    <div class="rules-body">
+      <p><strong>The setup.</strong> Three teams compete — Team I, Team N, and Team J — each with their own 26-letter Trivia Wheel. The goal on every letter is simple: guess the word or term that starts with the letter currently highlighted on your wheel.</p>
+      <p><strong>Taking your turn.</strong> When it's your team's turn, hit <strong>▶ START TURN</strong> to reveal the question and start the clocks. After you answer, hit <strong>👁 Show Question</strong> to reveal the next one — questions never appear automatically.</p>
+      <p><strong>Answering.</strong> <span class="rules-tag ok-tag">✓ Correct</span> reveals the answer and keeps you on the wheel. <span class="rules-tag wrong-tag">✗ Wrong</span> also reveals the answer, but the letter is locked out. <span class="rules-tag passed-tag">Pass →</span> keeps the answer hidden and immediately hands the wheel to the next team.</p>
+      <p><strong>Two clocks.</strong> Your <em>main timer</em> tracks your team's total time spent on the wheel across every turn. Your <em>turn timer</em> (default 30s, editable by the host) tracks just this visit — if it runs out, the bell rings and control passes to the next team automatically.</p>
+      <p><strong>Scoring.</strong> The team that completes its wheel using the <em>least</em> total time wins a bonus equal to the seconds left on its main timer. Add each team's number of correct answers to their score. The team with the highest total — bonus seconds + correct answers — wins.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-pass" id="rulesCloseBtn">Got it</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
